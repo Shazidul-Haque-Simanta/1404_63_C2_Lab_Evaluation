@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HRM Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app-shell">
+
+    <header class="topbar">
+        <div class="logo">
+            <img src="logo.svg" alt="HRM Pro logo" class="logo-img">
+            <span class="logo-text">HRM Pro</span>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-link active" data-section="dashboard">Dashboard</button>
+            <button class="nav-link" data-section="employees">Employees</button>
+            <button class="nav-link" data-section="performance">Performance</button>
+            <button class="nav-link" data-section="reports">Reports</button>
+        </nav>
+
+        <div style="display:flex; align-items:center; gap:8px">
+            <button id="themeToggle" class="icon-btn" title="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn" title="Settings">
+                ⚙
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <section id="dashboard" class="page visible">
+            <h1 class="page-title">Dashboard Overview</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-label">TOTAL EMPLOYEES</div>
+                    <div class="stat-value" id="statTotalEmployees">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-label">DEPARTMENTS</div>
+                    <div class="stat-value" id="statDepartments">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💳</div>
+                    <div class="stat-label">MONTHLY PAYROLL</div>
+                    <div class="stat-value" id="statPayroll">$0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-label">TOTAL REVIEWS</div>
+                    <div class="stat-value" id="statReviews">0</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="employees" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Employee Management</h1>
+                <button id="btnOpenEmployeeModal" class="primary-btn">+ Add Employee</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input id="searchInput" type="text" placeholder="Search by name, email, position...">
+                </div>
+
+                <select id="departmentFilter" class="select">
+                    <option value="">All Departments</option>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Finance">Finance</option>
+                </select>
+            </div>
+
+            <div id="employeeList" class="employee-grid">
+             
+            </div>
+        </section>
+
+        <section id="performance" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Performance</h1>
+                <button id="btnOpenReviewModal" class="primary-btn">+ Add Review</button>
+            </div>
+
+            <div id="reviewList" class="review-list">
+             
+            </div>
+        </section>
+
+        <section id="reports" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Reports &amp; Analytics</h1>
+                <div class="reports-actions">
+                    <button id="btnViewReport" class="secondary-btn">View Report</button>
+                    <button id="btnExportCsv" class="warn-btn">Export CSV</button>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <h2 class="report-title">Detailed Report</h2>
+                <div class="report-date">Date: <span id="reportDate"></span></div>
+
+                <div id="reportBody" class="report-body">
+                 
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="employeeModal" class="modal-backdrop">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="employeeModalTitle">Add New Employee</h2>
+            <button class="icon-btn modal-close" data-close-employee>&times;</button>
+        </div>
+        <form id="employeeForm" class="modal-body">
+            <input type="hidden" id="employeeId">
+
+            <label class="field">
+                <span>Full Name</span>
+                <input id="employeeName" type="text" required>
+            </label>
+
+            <label class="field">
+                <span>Position</span>
+                <input id="employeePosition" type="text" required>
+            </label>
+
+            <label class="field">
+                <span>Department</span>
+                <select id="employeeDepartment" class="select" required>
+                    <option value="IT">IT</option>
+                    <option value="HR">HR</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Finance">Finance</option>
+                </select>
+            </label>
+
+            <label class="field">
+                <span>Email</span>
+                <input id="employeeEmail" type="email" required>
+            </label>
+
+            <label class="field">
+                <span>Salary ($)</span>
+                <input id="employeeSalary" type="number" min="0" step="100" required>
+            </label>
+
+            <div class="modal-footer">
+                <button type="submit" class="primary-btn">Save Employee</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="reviewModal" class="modal-backdrop">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Add Performance Review</h2>
+            <button class="icon-btn modal-close" data-close-review>&times;</button>
+        </div>
+
+        <form id="reviewForm" class="modal-body">
+            <label class="field">
+                <span>Select Employee</span>
+                <select id="reviewEmployee" class="select" required>
+                   
+                </select>
+            </label>
+
+            <label class="field">
+                <span>Review Notes</span>
+                <textarea id="reviewNotes" rows="4" placeholder="Write performance details..." required></textarea>
+            </label>
+
+            <div class="modal-footer">
+                <button type="submit" class="primary-btn">Save Review</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="confirmModal" class="modal-backdrop">
+    <div class="modal small">
+        <div class="modal-header">
+            <h2>This page says</h2>
+        </div>
+        <div class="modal-body">
+            <p id="confirmText">Remove employee?</p>
+        </div>
+        <div class="modal-footer confirm-footer">
+            <button id="confirmOk" class="danger-btn">OK</button>
+            <button id="confirmCancel" class="secondary-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
